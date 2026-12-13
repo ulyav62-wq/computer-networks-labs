@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <title>Дорожные знаки</title>
+
+    <!-- Подключаем библиотеки для всплывающих подсказок -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+
+    <style>
+      body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; }
+      h1 { color: #333; text-align: center; }
+      
+      /* Сетка для знаков: 5 в ряд */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px;
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      }
+
+      .sign-item {
+        text-align: center;
+      }
+
+      .sign-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        border: 1px solid #ddd;
+        padding: 5px;
+        border-radius: 4px;
+        background: #fff;
+      }
+
+      .sign-item span {
+        display: block;
+        margin-top: 5px;
+        font-size: 11px;
+        color: #555;
+        text-align: center;
+      }
+
+      /* Стили для всплывающей подсказки */
+      .ui-tooltip {
+        background-color: #ffffff;
+        border: 1px solid #cccccc;
+        padding: 10px;
+        color: #333333;
+        z-index: 1000;
+        box-shadow: 3px 3px 8px rgba(0,0,0,0.2);
+        font-size: 14px;
+        max-width: 250px;
+      }
+    </style>
+
+    <script>
+      \$(function () {
+        \$(document).tooltip({
+          items: "img",
+          content: function () {
+            return \$(this).attr("title");
+          }
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <h1>Дорожные знаки</h1>
+
+    <div class="grid">
+      <!-- Ряд 1 -->
+      <div class="sign-item"><img src="1.16" alt="Неровная дорога" title="Неровная дорога"><span>Неровная дорога</span></div>
+      <div class="sign-item"><img src="1.15" alt="Скользкая дорога" title="Скользкая дорога"><span>Скользкая дорога</span></div>
+      <div class="sign-item"><img src="4.3" alt="Круговое движение" title="Круговое движение"><span>Круговое движение</span></div>
+      <div class="sign-item"><img src="3.8" alt="Верховая езда" title="Верховая езда"><span>Верховая езда</span></div>
+      <div class="sign-item"><img src="1.8" alt="Светофор" title="Светофорное регулирование"><span>Светофор</span></div>
+
+      <!-- Ряд 2 -->
+      <div class="sign-item"><img src="2.1" alt="Главная дорога" title="Главная дорога"><span>Главная дорога</span></div>
+      <div class="sign-item"><img src="1.6" alt="Пересечение дорог" title="Пересечение равнозначных дорог"><span>Пересечение дорог</span></div>
+      <div class="sign-item"><img src="2.5" alt="STOP" title="Движение без остановки запрещено"><span>STOP</span></div>
+      <div class="sign-item"><img src="5.19.1" alt="Пешеходный переход" title="Пешеходный переход"><span>Пешеходный переход</span></div>
+      <div class="sign-item"><img src="4.1.1" alt="Движение прямо" title="Движение прямо"><span>Движение прямо</span></div>
+
+      <!-- Ряд 3 -->
+      <div class="sign-item"><img src="3.11" alt="Ограничение массы" title="Ограничение массы"><span>Ограничение массы</span></div>
+      <div class="sign-item"><img src="3.7" alt="С прицепом запрещено" title="Движение с прицепом запрещено"><span>С прицепом запрещено</span></div>
+      <div class="sign-item"><img src="3.10" alt="Пешеходам запрещено" title="Пешеходам запрещено"><span>Пешеходам запрещено</span></div>
+      <div class="sign-item"><img src="3.13" alt="Ограничение высоты" title="Ограничение высоты 4,5 м"><span>Ограничение высоты</span></div>
+      <div class="sign-item"><img src="3.19" alt="Разворот запрещён" title="Разворот запрещён"><span>Разворот запрещён</span></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <title>Дорожные знаки</title>
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+
+    <style>
+      body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; }
+      h1 { color: #333; text-align: center; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px;
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      }
+      .sign-item { text-align: center; }
+      .sign-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        border: 1px solid #ddd;
+        padding: 5px;
+        border-radius: 4px;
+        background: #fff;
+      }
+      .sign-item span {
+        display: block;
+        margin-top: 5px;
+        font-size: 11px;
+        color: #555;
+      }
+      .ui-tooltip {
+        background-color: #ffffff;
+        border: 1px solid #cccccc;
+        padding: 10px;
+        color: #333333;
+        z-index: 1000;
+        box-shadow: 3px 3px 8px rgba(0,0,0,0.2);
+        font-size: 14px;
+        max-width: 250px;
+      }
+    </style>
+
+    <script>
+      $(function () {
+        // Если картинка не нашлась с .svg — пробуем другие расширения
+        var exts = [".svg", ".gif", ".png", ".jpg"];
+        $("img.sign-img").each(function () {
+          var img = $(this);
+          var base = img.data("base");
+          var i = 0;
+          img.on("error", function () {
+            i++;
+            if (i < exts.length) {
+              img.attr("src", "img/signs/" + base + exts[i]);
+            }
+          });
+          img.attr("src", "img/signs/" + base + exts[0]);
+        });
+
+        $(document).tooltip({
+          items: "img.sign-img",
+          content: function () {
+            return $(this).attr("title");
+          }
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <h1>Дорожные знаки</h1>
+
+    <div class="grid">
+      <div class="sign-item"><img class="sign-img" data-base="1_16" title="Неровная дорога"><span>Неровная дорога</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="1_15" title="Скользкая дорога"><span>Скользкая дорога</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="4_3" title="Круговое движение"><span>Круговое движение</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="3_8" title="Верховая езда"><span>Верховая езда</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="1_8" title="Светофорное регулирование"><span>Светофор</span></div>
+
+      <div class="sign-item"><img class="sign-img" data-base="2_1" title="Главная дорога"><span>Главная дорога</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="1_6" title="Пересечение равнозначных дорог"><span>Пересечение дорог</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="2_5" title="Движение без остановки запрещено"><span>STOP</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="5_19_1" title="Пешеходный переход"><span>Пешеходный переход</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="4_1_1" title="Движение прямо"><span>Движение прямо</span></div>
+
+      <div class="sign-item"><img class="sign-img" data-base="3_11" title="Ограничение массы"><span>Ограничение массы</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="3_7" title="Движение с прицепом запрещено"><span>С прицепом запрещено</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="3_10" title="Пешеходам запрещено"><span>Пешеходам запрещено</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="3_13" title="Ограничение высоты"><span>Ограничение высоты</span></div>
+      <div class="sign-item"><img class="sign-img" data-base="3_19" title="Разворот запрещён"><span>Разворот запрещён</span></div>
+    </div>
+  </body>
+</html>
