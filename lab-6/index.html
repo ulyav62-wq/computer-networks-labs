@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Полночь — подборка фильмов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER: название и краткая информация -->
+  <header class="site-header">
+    <a class="logo" href="#top">Полночь<span class="logo__dot">.</span></a>
+    <p class="site-header__tagline">подборки для полуночных просмотров</p>
+  </header>
+
+  <!-- NAV: навигация по разделам -->
+  <nav class="site-nav" aria-label="Основная навигация">
+    <a href="#top">Главная</a>
+    <a href="#cult">Культовые</a>
+    <a href="#advice">Советуем</a>
+    <a href="#animation">Мультфильмы</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- КРУПНЫЙ ПОСТЕР -->
+    <section class="banner" id="banner">
+      <div class="banner__media">
+        <img src="picture/craft.png" alt="Постер фильма «Колдовство» (The Craft, 1996)">
+      </div>
+      <div class="banner__content">
+        <span class="badge">сейчас в тренде</span>
+        <p class="banner__label">тёмная классика 90-х</p>
+        <h1 class="banner__title">Колдовство</h1>
+        <p class="banner__orig">The Craft, 1996</p>
+        <p class="banner__desc">Четыре школьницы открывают в себе силу настоящей ведьмы. Но чем больше желаний исполняет магия, тем страшнее цена.</p>
+        <div class="banner__meta">
+          <span>фэнтези · ужасы</span>
+          <span>7.1 — рейтинг</span>
+          <span>18+</span>
+        </div>
+        <div class="banner__actions">
+          <a class="btn btn--primary" href="https://www.kinopoisk.ru/film/8123/" target="_blank">Смотреть трейлер</a>
+          <a class="btn btn--ghost" href="#cult">К подборке</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- КУЛЬТОВЫЕ -->
+    <section id="cult" class="section">
+      <h2 class="section__title">Культовые</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/scream.png" alt="Постер фильма «Крик»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Маньяк в маске-призраке терроризирует городок, а в убийствах сквозит пародия на сами слэшеры.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Крик</h3>
+            <p class="card__genre">хоррор · детектив · 1996</p>
+            <span class="card__rating">7.4</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/blackSWAN.png" alt="Постер фильма «Чёрный лебедь»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Балерина на пути к главной роли теряет границу между собой и образом Белого лебедя.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Чёрный лебедь</h3>
+            <p class="card__genre">триллер · драма · 2010</p>
+            <span class="card__rating">8.2</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/club.png" alt="Постер фильма «Бойцовский клуб»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Уставший от системы клерк и харизматичный Тайлер Дёрден основывают тайное общество драк.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Бойцовский клуб</h3>
+            <p class="card__genre">драма · триллер · 1999</p>
+            <span class="card__rating">8.7</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/games.png" alt="Постер фильма «Голодные игры»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Китнисс добровольно идёт в смертельные игры вместо сестры — и меняет целую страну.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Голодные игры</h3>
+            <p class="card__genre">фантастика · боевик · 2012</p>
+            <span class="card__rating">7.9</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/shining.png" alt="Постер фильма «Сияние»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Зимний отель, пустые коридоры и отец семейства, который медленно сходит с ума.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Сияние</h3>
+            <p class="card__genre">хоррор · драма · 1980</p>
+            <span class="card__rating">8.2</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/lilya.png" alt="Постер фильма «Лиля навсегда»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">История шестнадцатилетней девочки, мечтающей об Америке, но оставшейся наедине с жестокой реальностью.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Лиля навсегда</h3>
+            <p class="card__genre">драма · 2002</p>
+            <span class="card__rating">7.5</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/KillBill.png" alt="Постер фильма «Убить Билла»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Невеста, пережившая расправу на собственной свадьбе, идёт мстить бывшему боссу.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Убить Билла</h3>
+            <p class="card__genre">боевик · криминал · 2003</p>
+            <span class="card__rating">8.1</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/twilight.png" alt="Постер фильма «Сумерки»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Обычная школа, дождливый городок и вампир, от которого лучше держаться подальше.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Сумерки</h3>
+            <p class="card__genre">фэнтези · драма · 2008</p>
+            <span class="card__rating">6.7</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- СОВЕТУЕМ К ПРОСМОТРУ -->
+    <section id="advice" class="section">
+      <h2 class="section__title">Советуем к просмотру</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/obsession.png" alt="Постер фильма «Обсессия»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Влюбиться в девушку мечты оказалось плохой идеей: заклинание работает слишком буквально.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Обсессия</h3>
+            <p class="card__genre">ужасы · 2025</p>
+            <span class="card__rating">6.9</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/pearl.png" alt="Постер фильма «Пэрл»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">1918 год. Юная Пэрл мечтает о славе, но ферма и строгая мать толкают её на тёмную сторону.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Пэрл</h3>
+            <p class="card__genre">ужасы · драма · 2022</p>
+            <span class="card__rating">6.7</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/possession.png" alt="Постер фильма «Одержимая»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Развод в разделённом стеной Берлине оборачивается мистическим ужасом и культовой историей одержимости.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Одержимая</h3>
+            <p class="card__genre">ужасы · драма · 1981</p>
+            <span class="card__rating">7.7</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/speak.png" alt="Постер фильма «Говори»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">После трагедии Мелинда перестаёт говорить. Чтобы снова обрести голос, ей нужно рассказать правду.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Говори</h3>
+            <p class="card__genre">драма · 2004</p>
+            <span class="card__rating">7.2</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/euphoria.png" alt="Постер сериала «Эйфория»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Школьная жизнь, зависимости и поиски себя — сериал, где свет неотделим от тьмы.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Эйфория</h3>
+            <p class="card__genre">драма · сериал · 2019</p>
+            <span class="card__rating">7.7</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/dead.png" alt="Постер сериала «Ходячие мертвецы»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">После зомби-апокалипсиса выжившие учатся тому, что живые бывают страшнее мёртвых.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Ходячие мертвецы</h3>
+            <p class="card__genre">ужасы · сериал · 2010</p>
+            <span class="card__rating">7.9</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- МУЛЬТФИЛЬМЫ -->
+    <section id="animation" class="section">
+      <h2 class="section__title">Мультфильмы</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/coraline.png" alt="Постер мультфильма «Коралина»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">За дверью в «Другой дом» живёт идеальная копия твоей жизни — с пугающей ценой.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Коралина</h3>
+            <p class="card__genre">мультфильм · ужасы · 2009</p>
+            <span class="card__rating">7.9</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/steven.png" alt="Постер мультсериала «Вселенная Стивена»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Мальчик и три волшебницы-кристалла защищают Землю и учатся быть семьёй.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Вселенная Стивена</h3>
+            <p class="card__genre">мультсериал · фэнтези · 2013</p>
+            <span class="card__rating">7.5</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/bride.png" alt="Постер мультфильма «Труп невесты»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Неосторожная клятва у могилы связывает юношу с невестой из мира мёртвых.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Труп невесты</h3>
+            <p class="card__genre">мультфильм · фэнтези · 2005</p>
+            <span class="card__rating">7.8</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/falls.png" alt="Постер мультсериала «Гравити Фолз»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Близнецы проводят лето у прадяди в загадочном городке, полном тайн и дневников.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Гравити Фолз</h3>
+            <p class="card__genre">мультсериал · мистика · 2012</p>
+            <span class="card__rating">8.6</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/pony.png" alt="Постер мультфильма «Мой маленький пони»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Земли разделены недоверием, и только пони решаются вернуть магию дружбы.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Мой маленький пони</h3>
+            <p class="card__genre">мультфильм · фэнтези · 2017</p>
+            <span class="card__rating">6.6</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img class="card__img" src="picture/time.png" alt="Постер мультсериала «Время приключений»">
+            <div class="card__overlay">
+              <span class="card__more">Подробнее</span>
+              <p class="card__desc">Финн и пёс Джейк путешествуют по magical Земле Ууу, спасая принцесс и сражаясь с монстрами.</p>
+            </div>
+          </div>
+          <div class="card__info">
+            <h3 class="card__title">Время приключений</h3>
+            <p class="card__genre">мультсериал · фэнтези · 2010</p>
+            <span class="card__rating">8.3</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p class="site-footer__note">Полночь · подборка тёмных фильмов для вечеров</p>
+    <a class="site-footer__link" href="https://github.com/ulyav62-wq" target="_blank">GitHub</a>
+  </footer>
+
+</body>
+</html>

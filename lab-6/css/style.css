@@ -1,0 +1,451 @@
+/* ================= ПАЛИТРА (CSS-переменные) ================= */
+:root {
+  --bg: #17101f;            /* тёмно-фиолетовый фон */
+  --card: #3a1120;          /* бордовый карточек */
+  --card-deep: #2a0c17;
+  --milk: #f2e9db;          /* тепло-белый текст */
+  --milk-dim: #cbbfae;
+  --green: #4c7a5c;         /* болотно-зелёный акцент */
+  --green-light: #7fae8e;
+  --wine: #8c1f33;          /* винно-красный */
+  --line: rgba(242, 233, 219, .28);   /* тепло-белая обводка */
+  --shadow: 0 8px 24px rgba(0, 0, 0, .45);
+  --radius: 14px;
+}
+
+/* Требование: box-sizing для предсказуемых размеров */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Селектор типа (тег) ---------- */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--milk);
+  font-family: 'Inter', Arial, sans-serif;
+  line-height: 1.6;
+  padding: 0 16px 48px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 0 8px;
+  text-align: center;
+}
+
+/* ---------- Селектор класса ---------- */
+.logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--milk);
+  text-decoration: none;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Декоративная точка в логотипе */
+.logo__dot {
+  color: var(--wine);
+}
+
+.site-header__tagline {
+  margin: 4px 0 0;
+  color: var(--milk-dim);
+  font-size: .85rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+/* ---------- NAV ---------- */
+.site-nav {
+  max-width: 1080px;
+  margin: 20px auto 32px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  color: var(--milk);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .95rem;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+
+/* ---------- Псевдокласс :hover ---------- */
+.site-nav a:hover {
+  background: var(--card);
+  border-color: var(--green);
+  color: var(--green-light);
+}
+
+/* ---------- Псевдокласс :focus (доступность) ---------- */
+.site-nav a:focus,
+.btn:focus,
+.site-footer__link:focus {
+  outline: 2px solid var(--green-light);
+  outline-offset: 3px;
+}
+
+/* ---------- BANNER ---------- */
+.banner {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto 48px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+
+.banner__media img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  filter: brightness(.55) saturate(.9);
+  transition: filter .4s ease;
+}
+
+/* Восстановление яркости баннера при наведении */
+.banner:hover .banner__media img {
+  filter: brightness(.95) saturate(1);
+}
+
+/* Фоновый overlay баннера через ::before + linear-gradient */
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23, 16, 31, .92) 0%, rgba(23, 16, 31, .55) 45%, rgba(23, 16, 31, .1) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.banner__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  max-width: 560px;
+}
+
+/* Селектор id */
+#banner .banner__title {
+  margin: 6px 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 3.6rem;
+  line-height: 1.05;
+  color: var(--milk);
+}
+
+.banner__orig {
+  margin: 0;
+  color: var(--milk-dim);
+  font-size: 1rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.banner__label {
+  margin: 0;
+  color: var(--green-light);
+  font-size: .8rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+.banner__desc {
+  margin: 14px 0 18px;
+  color: var(--milk);
+  opacity: .92;
+  max-width: 420px;
+}
+
+.banner__meta {
+  display: flex;
+  gap: 18px;
+  font-size: .85rem;
+  color: var(--milk-dim);
+  margin-bottom: 22px;
+}
+
+.banner__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Пульсирующий бейдж (учебная анимация: акцент на активность) */
+.badge {
+  align-self: flex-start;
+  padding: 6px 14px;
+  font-size: .72rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--milk);
+  background: var(--wine);
+  border-radius: 999px;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: .75; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+
+/* ---------- КНОПКИ ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: background-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+.btn--primary {
+  background: var(--wine);
+  color: var(--milk);
+  border: 1px solid var(--wine);
+}
+
+.btn--primary:hover {
+  background: #a52b41;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(140, 31, 51, .4);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--milk);
+  border: 1px solid var(--line);
+}
+
+.btn--ghost:hover {
+  background: rgba(242, 233, 219, .12);
+  border-color: var(--milk);
+  transform: translateY(-2px);
+}
+
+/* ---------- СЕКЦИИ ---------- */
+.section {
+  max-width: 1080px;
+  margin: 0 auto 56px;
+}
+
+/* Декоративный градиент под заголовком через ::after */
+.section__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--milk);
+  margin: 0 0 22px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.section__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 120px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--wine), var(--green));
+}
+
+/* ---------- СЕТКА КАРТОЧЕК ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- КАРТОЧКА ФИЛЬМА ---------- */
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);       /* тепло-белая обводка */
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .55);
+}
+
+.card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+}
+
+.card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease, filter .35s ease;
+}
+
+/* ГЛАВНЫЙ ЭФФЕКТ: постер плавно увеличивается и затемняется */
+.card:hover .card__img {
+  transform: scale(1.06);
+  filter: brightness(.55) saturate(.9);
+}
+
+/* ЦВЕТОВОЙ OVERLAY через ::before */
+.card__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(23, 16, 31, .1) 0%, rgba(26, 8, 14, .85) 100%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  z-index: 1;
+}
+
+.card:hover .card__media::before {
+  opacity: 1;
+}
+
+.card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.card:hover .card__overlay {
+  opacity: 1;
+}
+
+.card__more {
+  padding: 8px 20px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--milk);
+  background: var(--wine);
+  border-radius: 999px;
+}
+
+.card__desc {
+  margin: 0;
+  font-size: .8rem;
+  color: var(--milk);
+  text-align: center;
+  opacity: .9;
+}
+
+/* ---------- ИНФО КАРТОЧКИ ---------- */
+.card__info {
+  padding: 14px 16px 16px;
+  position: relative;
+}
+
+.card__title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--milk);
+}
+
+.card__genre {
+  margin: 4px 0 0;
+  font-size: .8rem;
+  color: var(--milk-dim);
+}
+
+/* Рейтинг — акцентная плашка */
+.card__rating {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 3px 10px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--green-light);
+  background: rgba(23, 16, 31, .75);
+  border: 1px solid var(--green);
+  border-radius: 999px;
+}
+
+/* ---------- Селектор атрибута ---------- */
+a[target="_blank"] {
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--milk-dim);
+  font-size: .9rem;
+}
+
+.site-footer__link {
+  color: var(--green-light);
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.site-footer__link:hover {
+  color: var(--milk);
+  text-decoration: underline;
+}
+
+/* ---------- АДАПТИВ ---------- */
+@media (max-width: 720px) {
+  .banner__media img {
+    height: 420px;
+  }
+  #banner .banner__title {
+    font-size: 2.6rem;
+  }
+  .banner__content {
+    padding: 24px;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .site-nav a {
+    padding: 7px 14px;
+    font-size: .85rem;
+  }
+}
