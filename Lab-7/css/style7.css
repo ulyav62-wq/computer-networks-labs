@@ -1,0 +1,388 @@
+/* ================= ПАЛИТРА (CSS-переменные) ================= */
+:root {
+  --bg-page: #1b4d3e;        /* тёмно-зелёный фон */
+  --bg-card: #fdfbf9;        /* тепло-белые карточки */
+  --accent: #f5c142;         /* тёплый жёлтый акцент */
+  --accent-hover: #e6a82a;
+  --text-main: #2b2b2b;
+  --text-secondary: #6b6b64;
+  --border: #e4ded2;
+  --shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  --radius: 10px;
+}
+
+/* Предсказуемые размеры блоков */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Селектор типа (тег) ---------- */
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  padding: 1rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+
+/* ---------- Селектор класса ---------- */
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--bg-page);
+  text-decoration: none;
+  letter-spacing: .04em;
+}
+
+/* Декоративная часть логотипа */
+.logo__accent {
+  color: var(--accent-hover);
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color .3s ease;
+}
+
+/* ---------- Псевдокласс :hover ---------- */
+.site-nav a:hover {
+  color: var(--accent-hover);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.cart-btn {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .5rem 1rem;
+  font-weight: 600;
+  color: var(--bg-page);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+.cart-btn:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
+}
+
+/* Ручное переключение Desktop / Mobile */
+.toggle-view {
+  padding: .5rem .9rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color .3s ease, color .3s ease;
+}
+
+.toggle-view:hover {
+  border-color: var(--accent);
+  color: var(--bg-page);
+}
+
+/* ---------- Псевдокласс :focus (доступность) ---------- */
+.site-nav a:focus,
+.cart-btn:focus,
+.toggle-view:focus,
+.search-btn:focus,
+.add-to-cart:focus {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 3px;
+}
+
+/* ---------- ПОИСК ---------- */
+.search-area {
+  max-width: 1200px;
+  margin: 1.5rem auto 0;
+  padding: 0 1rem;
+}
+
+.search-form {
+  display: flex;
+  gap: .5rem;
+}
+
+/* Скрытый label для доступности */
+.search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.search-input {
+  flex: 1;
+  padding: .75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.search-input:focus {
+  outline: 2px solid var(--accent);
+}
+
+.search-btn {
+  padding: .75rem 1.5rem;
+  font-weight: 600;
+  color: var(--bg-page);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color .3s ease, transform .3s ease;
+}
+
+.search-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* ---------- ДВУХЗОННАЯ GRID-КОМПОЗИЦИЯ ---------- */
+.main-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ---------- ФИЛЬТРЫ ---------- */
+.filters {
+  align-self: start;
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.filter-group {
+  margin-bottom: 1.5rem;
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.filter-group h3 {
+  margin: 0 0 .75rem;
+  font-size: 1rem;
+  color: var(--bg-page);
+}
+
+.filter-options label {
+  display: block;
+  margin-bottom: .5rem;
+  cursor: pointer;
+}
+
+.price-slider {
+  width: 100%;
+}
+
+.price-range {
+  margin-top: .5rem;
+  font-size: .85rem;
+  color: var(--text-secondary);
+}
+
+.price-range input {
+  width: 70px;
+  padding: .25rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* ---------- КАТАЛОГ: CSS Grid ---------- */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---------- КАРТОЧКА ТОВАРА: Flexbox ---------- */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+}
+
+.product-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #e8e2d6;
+}
+
+.product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem;
+}
+
+.product-title {
+  margin: 0 0 .5rem;
+  font-size: 1.05rem;
+  color: var(--bg-page);
+}
+
+.product-desc {
+  margin: 0 0 1rem;
+  font-size: .9rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+/* Кнопка выровнена по низу карточки */
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.product-price {
+  font-weight: 700;
+  color: var(--bg-page);
+}
+
+.add-to-cart {
+  padding: .5rem 1rem;
+  font-weight: 600;
+  color: var(--bg-page);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color .3s ease, transform .3s ease;
+}
+
+.add-to-cart:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: .9rem;
+  color: rgba(253, 251, 249, .7);
+}
+
+/* ---------- РУЧНОЕ ПЕРЕКЛЮЧЕНИЕ ВИДА (Mobile) ---------- */
+.force-mobile .main-layout {
+  grid-template-columns: 1fr;
+  max-width: 480px;
+}
+
+.force-mobile .filters {
+  /* на Mobile фильтры над каталогом */
+  order: -1;
+  margin-bottom: 0;
+}
+
+.force-mobile .catalog {
+  grid-template-columns: 1fr;
+}
+
+.force-mobile .site-header {
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+}
+
+.force-mobile .site-nav {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.force-mobile .header-actions {
+  justify-content: center;
+}
+
+/* ---------- АВТОМАТИЧЕСКАЯ АДАПТИВНОСТЬ (768 px) ---------- */
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .site-nav {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .header-actions {
+    justify-content: center;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Фильтры над каталогом */
+  .filters {
+    order: -1;
+  }
+
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+}

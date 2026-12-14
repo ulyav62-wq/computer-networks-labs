@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechWave — Каталог товаров</title>
+  <link rel="stylesheet" href="css/style7.css" />
+</head>
+<body>
+
+  <!-- HEADER: логотип, навигация, переключатель вида, корзина -->
+  <header class="site-header">
+    <a class="logo" href="#">Tech<span class="logo__accent">Wave</span></a>
+
+    <nav aria-label="Основная навигация">
+      <ul class="site-nav">
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#">Акции</a></li>
+        <li><a href="#">О нас</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="toggle-view" id="toggleViewBtn" type="button">Mobile вид</button>
+      <button class="cart-btn" id="cartBtn" type="button">
+        <span class="cart-btn__icon">🛒</span>
+        Корзина (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- ПОИСК -->
+  <section class="search-area" aria-label="Поиск по каталогу">
+    <form class="search-form">
+      <label class="search-label" for="searchInput">Поиск товаров</label>
+      <input type="text" id="searchInput" class="search-input" placeholder="Поиск товаров…" />
+      <button type="submit" class="search-btn">Найти</button>
+    </form>
+  </section>
+
+  <main class="main-layout">
+
+    <!-- ПАНЕЛЬ ФИЛЬТРОВ -->
+    <aside class="filters" aria-label="Фильтры каталога">
+      <div class="filter-group">
+        <h3>Категории</h3>
+        <div class="filter-options">
+          <label><input type="checkbox" checked /> Смартфоны</label>
+          <label><input type="checkbox" checked /> Ноутбуки</label>
+          <label><input type="checkbox" checked /> Наушники</label>
+          <label><input type="checkbox" checked /> Планшеты</label>
+          <label><input type="checkbox" checked /> Часы</label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Бренды</h3>
+        <div class="filter-options">
+          <label><input type="checkbox" checked /> Apple</label>
+          <label><input type="checkbox" checked /> Samsung</label>
+          <label><input type="checkbox" checked /> Xiaomi</label>
+          <label><input type="checkbox" checked /> Sony</label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Цена</h3>
+        <input type="range" class="price-slider" min="0" max="150000" value="150000" step="5000" aria-label="Максимальная цена" />
+        <div class="price-range">
+          от <input type="number" value="0" min="0" aria-label="Цена от" /> ₽
+          до <input type="number" value="150000" min="0" aria-label="Цена до" /> ₽
+        </div>
+      </div>
+    </aside>
+
+    <!-- КАТАЛОГ -->
+    <section class="catalog" id="catalog" aria-label="Каталог товаров">
+
+      <article class="product-card">
+        <img class="product-img" src="picture/phone.png" alt="Смартфон X20 Pro" />
+        <div class="product-body">
+          <h3 class="product-title">Смартфон X20 Pro</h3>
+          <p class="product-desc">6.7" экран, 128 ГБ, камера 50 МП, быстрая зарядка.</p>
+          <div class="product-footer">
+            <span class="product-price">35 000 ₽</span>
+            <button class="add-to-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="picture/laptop.png" alt="Ноутбук AirBook 13" />
+        <div class="product-body">
+          <h3 class="product-title">Ноутбук AirBook 13</h3>
+          <p class="product-desc">13.3" экран, чип M1, 256 ГБ SSD, до 18 часов работы.</p>
+          <div class="product-footer">
+            <span class="product-price">75 000 ₽</span>
+            <button class="add-to-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="picture/headphones.png" alt="Наушники SoundMax Pro" />
+        <div class="product-body">
+          <h3 class="product-title">Наушники SoundMax Pro</h3>
+          <p class="product-desc">Активное шумоподавление, 30 часов работы, влагозащита.</p>
+          <div class="product-footer">
+            <span class="product-price">12 000 ₽</span>
+            <button class="add-to-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="picture/tablet.png" alt="Планшет TabX 10" />
+        <div class="product-body">
+          <h3 class="product-title">Планшет TabX 10</h3>
+          <p class="product-desc">10.1" Full HD, 64 ГБ, поддержка стилуса.</p>
+          <div class="product-footer">
+            <span class="product-price">25 000 ₽</span>
+            <button class="add-to-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="picture/watch.png" alt="Умные часы FitTime" />
+        <div class="product-body">
+          <h3 class="product-title">Умные часы FitTime</h3>
+          <p class="product-desc">GPS, пульсометр, до 10 дней автономной работы.</p>
+          <div class="product-footer">
+            <span class="product-price">8 000 ₽</span>
+            <button class="add-to-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="picture/laptop-pro.png" alt="Ноутбук PowerBook 15" />
+        <div class="product-body">
+          <h3 class="product-title">Ноутбук PowerBook 15</h3>
+          <p class="product-desc">15.6" 4K, процессор i7, 1 ТБ SSD, дискретная графика.</p>
+          <div class="product-footer">
+            <span class="product-price">110 000 ₽</span>
+            <button class="add-to-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>© 2026 TechWave. Все права защищены.</p>
+  </footer>
+
+  <script>
+    // ===== Ручное переключение Desktop / Mobile =====
+    const toggleBtn = document.getElementById('toggleViewBtn');
+
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('force-mobile');
+      const isMobile = document.body.classList.contains('force-mobile');
+      toggleBtn.textContent = isMobile ? 'Desktop вид' : 'Mobile вид';
+    });
+
+    // ===== Корзина: счётчик товаров =====
+    const cartCount = document.getElementById('cartCount');
+    const addButtons = document.querySelectorAll('.add-to-cart');
+
+    let count = 0;
+
+    addButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        count++;
+        cartCount.textContent = count;
+
+        // Небольшая анимация кнопки корзины
+        const cartBtn = document.getElementById('cartBtn');
+        cartBtn.style.transform = 'scale(1.1)';
+        setTimeout(() => {
+          cartBtn.style.transform = '';
+        }, 200);
+      });
+    });
+  </script>
+
+</body>
+</html>
